@@ -1,0 +1,104 @@
+<p>from main copmonent</p>
+<p>{{ name }}</p>
+<button [disabled]="isEnabled">add user</button>
+<button>Add</button>
+
+<!-- <input type="text" (input)="onInputChanged($event)"> -->
+<input type="text" [(ngModel)] ="name">
+
+<app-user></app-user>
+
+<p *ngIf="isCorrect">ngIf true</p>
+<p *ngIf="!isCorrect">ngIf flase</p>
+
+<p *ngIf="isCorrect; else elsecond" >ngIf true</p>
+<ng-template #elsecond>Else Condition</ng-template>
+
+<br><br>
+<p *ngFor="let user of users; let i=index">{{i + ": " + user }}</p>
+
+<br><br>
+<p *ngFor="let user of usersObj; let i=index">{{ user.id + ": " + user.name }}</p>
+
+<br><br>
+<button (click)="addNewUser">Add New User </button>
+<p *ngFor="let user of usersObj; let i=index">{{ user.id + ": " + user.name }}</p>
+
+<br><br>
+<button (click)="addNewUser">Add New User2 </button>
+<p *ngFor="let user of usersObj; let i=index; trackBy: trackByFunc">{{ user.id + ": " + user.name }}</p>
+
+<br><br>
+<div [ngSwitch]="switchProperty">
+    <app-switchcase1 *ngSwitchCase="'a'"></app-switchcase1>
+    <app-switchcase2 *ngSwitchCase="'b'"></app-switchcase2>
+    <app-switchcase3 *ngSwitchCase="'c'"></app-switchcase3>
+    <app-switchcase4 *ngSwitchCase="'d'"></app-switchcase4>
+</div>
+
+<app-star [rating]=3.5></app-star>
+<app-star [rating]=3></app-star>
+<app-star [rating]=4.5></app-star>
+<app-star [rating]=5></app-star>
+<app-star [rating]=1.5></app-star>
+
+<br><br>
+<app-star *ngFor="let rating of ratings" [rating]=rating></app-star>
+
+<div class="container-fluid">
+    <form class="row g-3">
+        <div class="col-md-6">
+            <label for="inputEmail4" class="form-label">Email</label>
+            <input type="email" class="form-control" id="inputEmail4">
+        </div>
+            <div class="col-md-6">
+                <label for="inputPassword4" class="form-label">Password</label>
+                <input type="password" class="form-control" id="inputPassword4">
+            </div>
+        <div class="col-12">
+            <label for="inputAddress" class="form-label">Address</label>
+            <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St">
+        </div>   
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Sign in</button>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Email</th>
+            <th scope="col">Password</th>
+            <th scope="col">Address</th>
+          </tr>
+        </thead>
+        <tbody class="table-group-divider">
+          <tr>
+            <th scope="row">1</th>
+            <td>Mark</td>
+            <td>Otto</td>
+            <td>@mdo</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Jacob</td>
+            <td>Thornton</td>
+            <td>@fat</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td colspan="2">Larry the Bird</td>
+            <td>@twitter</td>
+          </tr>
+        </tbody>
+      </table>
+</div>
+
+<app-ngcontent>
+
+  <p class="success"> Saber </p>
+  <P class="warning"> saber nooooooooooooooooooob</P>
+  <p class="faild">saber avaziiiiiiiiiiii</p>
+  
+</app-ngcontent>
